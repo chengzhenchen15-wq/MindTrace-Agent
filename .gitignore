@@ -1,0 +1,10 @@
+﻿__pycache__/
+*.pyc
+.venv/
+node_modules/
+data/*.jsonl
+data/*.log
+data/profiles/*.json
+data/sessions/*.json
+*.tmp
+.DS_Store

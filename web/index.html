@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MindTrace-Agent · 学习诊断智能体</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-mark">◈</div>
+    <div class="brand"><small>LEARNING AGENT LAB</small><strong>MindTrace · 学习诊断 Agent</strong></div>
+    <span class="mode-tag" id="mode-tag">● 本地运行 · 确定性策略</span>
+    <nav class="views" aria-label="视图切换">
+      <button id="tab-student" class="active" data-view="student">学生工作区</button>
+      <button id="tab-teacher" data-view="teacher">教师证据视图</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <small>EVIDENCE-TRACEABLE FEEDBACK / CASE 001</small>
+      <h1>让每一次学习反馈都有可追溯的依据</h1>
+      <p>学生提交解释 → Agent 检索错因知识库 → 工具诊断 → 校验证据 → 追问或给出可检验计划 → 教师复核</p>
+    </div>
+    <span class="pill" id="kb-pill">知识库加载中…</span>
+  </section>
+
+  <main id="student-view" class="workspace">
+    <section class="panel case">
+      <span class="section-label">CASE 001 · IMAGE CLASSIFICATION</span>
+      <h2>猫狗分类模型发生了什么？</h2>
+      <p class="prompt">训练准确率 <b>99%</b>，验证准确率 <b>78%</b>。你认为发生了什么？如何确认并改进？</p>
+      <div class="metrics">
+        <div><small>TRAIN ACC</small><strong>99%</strong></div>
+        <div><small>VALID ACC</small><strong>78%</strong></div>
+        <div><small>GAP</small><strong>21 pt</strong></div>
+      </div>
+
+      <label class="field">
+        <span>学生身份</span>
+        <select id="student-id">
+          <option value="S01">S01 · 演示学生</option>
+          <option value="S02">S02 · 演示学生</option>
+          <option value="S03">S03 · 演示学生</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>你的判断 <small id="char-count">0 / 2000</small></span>
+        <textarea id="answer" rows="7" placeholder="例如：这可能是过拟合，因为训练集表现远高于验证集。我会用独立验证集比较正则化前后的表现。"></textarea>
+      </label>
+      <div class="row">
+        <button id="submit" class="primary">提交并获得诊断</button>
+        <button id="fill-demo" class="ghost">填入示例</button>
+        <span id="form-error" class="error" role="alert"></span>
+      </div>
+      <p class="hint">所有输入仅在本地会话中处理；手机号、邮箱、学号会自动脱敏后写入证据记录。</p>
+    </section>
+
+    <section class="panel trace-panel">
+      <div class="panel-head">
+        <h2>Agent 执行轨迹</h2>
+        <span class="pill" id="trace-status">等待运行</span>
+      </div>
+      <ol id="trace" class="timeline">
+        <li class="empty">提交回答后，这里按顺序展示每一步：护栏 → 档案 → 策略 → 检索 → 诊断 → 校验 → 计划。</li>
+      </ol>
+    </section>
+
+    <aside class="panel result-panel">
+      <div id="reply" class="reply muted">诊断结果与学习计划将显示在这里。</div>
+      <div id="diagnosis"></div>
+      <div id="probe-box" hidden>
+        <span class="section-label">SOCRATIC PROBE</span>
+        <p id="probe-question" class="probe"></p>
+        <textarea id="probe-answer" rows="4" placeholder="用一两句话回答追问，Agent 会按要点给分级。"></textarea>
+        <button id="probe-submit" class="primary small">提交追问回答</button>
+        <span id="probe-error" class="error"></span>
+      </div>
+      <div id="plan"></div>
+      <div id="evidence-meta" class="evidence-meta" hidden></div>
+    </aside>
+  </main>
+
+  <main id="teacher-view" class="teacher" hidden>
+    <section class="panel">
+      <div class="panel-head"><h2>教师证据视图</h2><span class="pill" id="teacher-pill">加载中…</span></div>
+      <div id="summary-cards" class="summary-cards"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>诊断记录</h2><small>证据哈希可复核；复核结论写回本地 reviews.jsonl</small></div>
+      <div class="table-wrap"><table id="evidence-table">
+        <thead><tr><th>证据编号</th><th>学生</th><th>概念</th><th>置信度</th><th>状态</th><th>时间</th><th>哈希</th><th>复核</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MindTrace-Agent · 课程设计实现</span>
+    <span>Python 标准库 Agent · 无外部模型 · 证据落盘 data/evidence.jsonl</span>
+    <span id="footer-meta">v1.0.0</span>
+  </footer>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

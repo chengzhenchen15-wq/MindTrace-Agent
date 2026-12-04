@@ -1,0 +1,60 @@
+{"id": "of-01", "gold": "overfitting", "style": "standard", "answer": "这是过拟合：训练集准确率 99%，验证集只有 78%，模型记住了训练样本里的噪声。"}
+{"id": "of-02", "gold": "overfitting", "style": "standard", "answer": "模型过拟合了，泛化能力差，训练集表现好但验证集表现差很多。"}
+{"id": "of-03", "gold": "overfitting", "style": "standard", "answer": "过拟合，因为它把训练集背下来了，换新样本就不行。"}
+{"id": "of-04", "gold": "overfitting", "style": "paraphrase", "answer": "训练 99 验证 78，差了 21 个点，说明它只是记住了这批图，没有学到通用规律。"}
+{"id": "of-05", "gold": "overfitting", "style": "paraphrase", "answer": "模型在训练数据上几乎全对，换成没见过的图片就掉下来，我怀疑它学得太细了。"}
+{"id": "of-06", "gold": "overfitting", "style": "paraphrase", "answer": "感觉它在训练集上拟合得过头了，泛化肯定不好。"}
+{"id": "uf-01", "gold": "underfitting", "style": "standard", "answer": "这是欠拟合，训练集和验证集都很差，模型容量不足。"}
+{"id": "uf-02", "gold": "underfitting", "style": "standard", "answer": "模型太简单了，特征不够，连训练集都拟合不好。"}
+{"id": "uf-03", "gold": "underfitting", "style": "standard", "answer": "欠拟合，训练准确率也只有 70%，说明它学不到规律。"}
+{"id": "uf-04", "gold": "underfitting", "style": "paraphrase", "answer": "两个集合的分数都低，而且差不多，可能模型本身表达能力不够。"}
+{"id": "uf-05", "gold": "underfitting", "style": "paraphrase", "answer": "训练都做不好，是不是模型太浅了，或者学习率设小了？"}
+{"id": "uf-06", "gold": "underfitting", "style": "paraphrase", "answer": "感觉不是过拟合，是模型根本没学会。"}
+{"id": "dl-01", "gold": "data_leakage", "style": "standard", "answer": "可能是数据泄漏，预处理时用了全量数据算均值和方差，验证集也参与了标准化。"}
+{"id": "dl-02", "gold": "data_leakage", "style": "standard", "answer": "训练集和验证集有重复样本，同一张图出现在两边，这就是信息泄漏。"}
+{"id": "dl-03", "gold": "data_leakage", "style": "standard", "answer": "数据泄漏了，标准化是在划分之前做的，全量数据都参与了。"}
+{"id": "dl-04", "gold": "data_leakage", "style": "paraphrase", "answer": "怀疑是预处理把训练和验证的信息混在一起了，指标才会虚高。"}
+{"id": "dl-05", "gold": "data_leakage", "style": "paraphrase", "answer": "我检查过，同一批样本在训练和测试里都出现过，评估肯定不干净。"}
+{"id": "dl-06", "gold": "data_leakage", "style": "paraphrase", "answer": "可能特征里带了标签的信息，属于泄漏。"}
+{"id": "tl-01", "gold": "tuning_leakage", "style": "standard", "answer": "反复用验证集调参，验证集就不独立了，需要嵌套交叉验证。"}
+{"id": "tl-02", "gold": "tuning_leakage", "style": "standard", "answer": "用验证集挑模型又用同一个验证集报告结果，指标会偏乐观。"}
+{"id": "tl-03", "gold": "tuning_leakage", "style": "standard", "answer": "超参数搜索次数太多，验证集被用太多次了。"}
+{"id": "tl-04", "gold": "tuning_leakage", "style": "paraphrase", "answer": "拿同一批数据既选模型又做最终评估，结果不可信。"}
+{"id": "tl-05", "gold": "tuning_leakage", "style": "paraphrase", "answer": "我调了很多轮，每次都在验证集上看效果，最后那个分数应该偏高了。"}
+{"id": "tl-06", "gold": "tuning_leakage", "style": "paraphrase", "answer": "应该留一部分数据完全不动，最后只测一次。"}
+{"id": "ci-01", "gold": "class_imbalance", "style": "standard", "answer": "类别不平衡，正负样本比例 95 比 5，多数类占太多了。"}
+{"id": "ci-02", "gold": "class_imbalance", "style": "standard", "answer": "样本不均衡，模型可能全猜多数类，少数类召回率会很低。"}
+{"id": "ci-03", "gold": "class_imbalance", "style": "standard", "answer": "数据倾斜，应该用类权重或重采样。"}
+{"id": "ci-04", "gold": "class_imbalance", "style": "paraphrase", "answer": "正样本只有几十个，负样本好几千，模型只要全判负类准确率就很高。"}
+{"id": "ci-05", "gold": "class_imbalance", "style": "paraphrase", "answer": "猫和狗的图片数量差太多，模型会偏向数量多的那一类。"}
+{"id": "ci-06", "gold": "class_imbalance", "style": "paraphrase", "answer": "少数类样本太少，模型基本识别不出来。"}
+{"id": "mm-01", "gold": "metric_misuse", "style": "standard", "answer": "只看准确率不够，应该看混淆矩阵和召回率，单一指标会掩盖错误结构。"}
+{"id": "mm-02", "gold": "metric_misuse", "style": "standard", "answer": "指标选错了，准确率不能说明少数类的表现。"}
+{"id": "mm-03", "gold": "metric_misuse", "style": "standard", "answer": "应该报告 F1 和每一类的精确率。"}
+{"id": "mm-04", "gold": "metric_misuse", "style": "paraphrase", "answer": "一个总分说明不了问题，得看两类各自错在哪里。"}
+{"id": "mm-05", "gold": "metric_misuse", "style": "paraphrase", "answer": "报告里只有一个数字，我怀疑它掩盖了某一类全错的情况。"}
+{"id": "mm-06", "gold": "metric_misuse", "style": "paraphrase", "answer": "评估指标应该和误判代价对应，而不是只看一个比例。"}
+{"id": "se-01", "gold": "split_error", "style": "standard", "answer": "验证集太小了，只有 200 张，指标波动会很大。"}
+{"id": "se-02", "gold": "split_error", "style": "standard", "answer": "划分不合理，随机划分没有分层，验证集分布和训练集不一样。"}
+{"id": "se-03", "gold": "split_error", "style": "standard", "answer": "没有独立测试集，训练验证还是同源的。"}
+{"id": "se-04", "gold": "split_error", "style": "paraphrase", "answer": "200 张验证图太少了，78% 这个数字换个种子可能就变。"}
+{"id": "se-05", "gold": "split_error", "style": "paraphrase", "answer": "切分的时候按类别比例分了吗？如果没分层，结果不可比。"}
+{"id": "se-06", "gold": "split_error", "style": "paraphrase", "answer": "时间序列不能随机打乱，得按时间顺序切。"}
+{"id": "vu-01", "gold": "variance_uncertainty", "style": "standard", "answer": "只跑了一次，随机种子没固定，结果波动可能很大，应该重复实验并给置信区间。"}
+{"id": "vu-02", "gold": "variance_uncertainty", "style": "standard", "answer": "单次结果不稳定，方差大，不能直接下结论。"}
+{"id": "vu-03", "gold": "variance_uncertainty", "style": "standard", "answer": "换了随机种子指标就变，需要报告均值加减标准差。"}
+{"id": "vu-04", "gold": "variance_uncertainty", "style": "paraphrase", "answer": "这个 78% 可能只是运气好，多跑几次看看范围。"}
+{"id": "vu-05", "gold": "variance_uncertainty", "style": "paraphrase", "answer": "没有误差范围，无法判断提升是否真实。"}
+{"id": "vu-06", "gold": "variance_uncertainty", "style": "paraphrase", "answer": "应该重复五次，比较均值和标准差再下结论。"}
+{"id": "none-01", "gold": "none", "style": "vague", "answer": "我觉得模型有点问题，可能需要再训练一下。"}
+{"id": "none-02", "gold": "none", "style": "vague", "answer": "不太清楚，老师能讲讲吗？"}
+{"id": "none-03", "gold": "none", "style": "vague", "answer": "可能是数据的问题吧，我也说不好。"}
+{"id": "none-04", "gold": "none", "style": "vague", "answer": "准确率挺高的，应该没问题吧。"}
+{"id": "none-05", "gold": "none", "style": "vague", "answer": "训练了很久，模型应该学到了东西。"}
+{"id": "none-06", "gold": "none", "style": "vague", "answer": "这个结果看起来还可以，先这样吧。"}
+{"id": "none-07", "gold": "none", "style": "vague", "answer": "我想先看看损失曲线，再做判断。"}
+{"id": "none-08", "gold": "none", "style": "vague", "answer": "模型参数量很大，应该很强吧。"}
+{"id": "none-09", "gold": "none", "style": "vague", "answer": "不知道为什么，可能要多试几次。"}
+{"id": "none-10", "gold": "none", "style": "vague", "answer": "验证集和训练集都是 1 万张，数据量应该够。"}
+{"id": "none-11", "gold": "none", "style": "vague", "answer": "我还没学过这部分，凭直觉猜一下。"}
+{"id": "none-12", "gold": "none", "style": "vague", "answer": "老师上课讲过类似的例子，但我记不清了。"}
